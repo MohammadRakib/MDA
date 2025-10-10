@@ -1,12 +1,18 @@
 package com.rakib.mda
 
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
+import com.rakib.mda.databinding.ActivityMainBinding
 import com.rakib.mda.presentation.details.DetailsViewModel
 import com.rakib.mda.presentation.discovery.DiscoveryViewModel
 import com.rakib.mda.presentation.search.SearchViewModel
@@ -20,15 +26,26 @@ class MainActivity : AppCompatActivity() {
     private val viewModel2: DetailsViewModel by viewModels()
     private val viewModel3: SearchViewModel by viewModels()
 
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var navController: NavController
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.setDisplayShowTitleEnabled(false)
+
+        val navHostFragment = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        navController = navHostFragment.navController
 
         println("api calling")
 
@@ -63,24 +80,76 @@ class MainActivity : AppCompatActivity() {
 //            }
 //        }
 
-        viewModel3.searchMovies("last")
-        lifecycleScope.launch {
-            viewModel3.searchMovies.collect { movies ->
-                if (movies.isNotEmpty()) {
-                    println("Found ${movies.size} searching movies:")
-                    movies.forEachIndexed { index, movie ->
-                        println("${index + 1}. ${movie.title} - Rating: ${movie.rating}")
-                    }
-                }
-            }
+//        viewModel3.searchMovies("last")
+//        lifecycleScope.launch {
+//            viewModel3.searchMovies.collect { movies ->
+//                if (movies.isNotEmpty()) {
+//                    println("Found ${movies.size} searching movies:")
+//                    movies.forEachIndexed { index, movie ->
+//                        println("${index + 1}. ${movie.title} - Rating: ${movie.rating}")
+//                    }
+//                }
+//            }
+//        }
+//
+//        lifecycleScope.launch {
+//            viewModel3.error.collect { error ->
+//                error?.let {
+//                    println("Error: $it")
+//                }
+//            }
+//        }
+
+        binding.discoverCard.setOnClickListener { view ->
+            binding.discoverCard.setCardBackgroundColor(getColorStateList(R.color.primary))
+            binding.discoverImageId.setImageResource(R.drawable.tv_icon_white)
+            binding.favouriteCard.setCardBackgroundColor(getColorStateList(R.color.white))
+            binding.heartImageId.setImageResource(R.drawable.heart_grey)
+            navController.navigate(R.id.moviesFragment)
         }
 
-            lifecycleScope.launch {
-                viewModel3.error.collect { error ->
-                    error?.let {
-                        println("Error: $it")
-                    }
+        binding.favouriteCard.setOnClickListener { view ->
+            binding.favouriteCard.setCardBackgroundColor(getColorStateList(R.color.primary))
+            binding.heartImageId.setImageResource(R.drawable.heart_white)
+            binding.discoverCard.setCardBackgroundColor(getColorStateList(R.color.white))
+            binding.discoverImageId.setImageResource(R.drawable.tv_icon_grey)
+            navController.navigate(R.id.favouriteFragment)
+        }
+
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.search_menu, menu)
+        val searchItem = menu?.findItem(R.id.action_search)
+        val searchView = searchItem?.actionView as SearchView
+
+        searchView.queryHint = "Search movies..."
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                // Navigate to search results fragment with query
+                query?.let {
+
+                    searchView.clearFocus()
                 }
+                return true
             }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                // Optional: Implement real-time suggestions here
+                return true
+            }
+        })
+
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_search -> {
+                true // Handled by SearchView
+            }
+
+            else -> super.onOptionsItemSelected(item)
         }
     }
+}
