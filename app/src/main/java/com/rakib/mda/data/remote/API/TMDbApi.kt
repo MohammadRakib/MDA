@@ -1,6 +1,7 @@
 package com.rakib.mda.data.remote.API
 
 import com.rakib.mda.data.remote.dto.GenreResponseDto
+import com.rakib.mda.data.remote.dto.MovieDetailsDto
 import com.rakib.mda.data.remote.dto.MovieDto
 import com.rakib.mda.data.remote.dto.TrendingMoviesResponseDto
 import retrofit2.Response
@@ -30,6 +31,6 @@ interface TMDbApi {
     suspend fun getMovieDetails(
         @Path("movie_id") movieId: Int,
         @Query("language") language: String = "en-US"
-    ): Response<MovieDto>
+    ): Response<MovieDetailsDto>
 
 }

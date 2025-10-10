@@ -13,7 +13,7 @@ data class MovieDto(
     @Json(name = "original_title") val originalTitle: String,
     @Json(name = "overview") val overview: String,
     @Json(name = "poster_path") val posterPath: String?,
-    @Json(name = "media_type") val mediaType: String,
+    @Json(name = "media_type") val mediaType: String?,
     @Json(name = "genre_ids") val genreIds: List<Int>,
     @Json(name = "popularity") val popularity: Double,
     @Json(name = "release_date") val releaseDate: String,

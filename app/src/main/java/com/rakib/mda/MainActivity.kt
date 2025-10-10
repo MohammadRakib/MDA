@@ -7,7 +7,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.rakib.mda.presentation.details.DetailsViewModel
 import com.rakib.mda.presentation.discovery.DiscoveryViewModel
+import com.rakib.mda.presentation.search.SearchViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -15,6 +17,8 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
 
     private val viewModel: DiscoveryViewModel by viewModels()
+    private val viewModel2: DetailsViewModel by viewModels()
+    private val viewModel3: SearchViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,11 +31,43 @@ class MainActivity : AppCompatActivity() {
         }
 
         println("api calling")
-        viewModel.loadTrendingMovies()
+
+//        lifecycleScope.launch {
+//            viewModel.trendingMovies.collect { movies ->
+//                if (movies.isNotEmpty()) {
+//                    println("Found ${movies.size} trending movies:")
+//                    movies.forEachIndexed { index, movie ->
+//                        println("${index + 1}. ${movie.title} - Rating: ${movie.rating}")
+//                    }
+//                }
+//            }
+//        }
+
+//        lifecycleScope.launch {
+//            viewModel.genres.collect { genres ->
+//                if (genres.isNotEmpty()) {
+//                    println("Found ${genres.size} genres:")
+//                    genres.forEachIndexed { index, genre ->
+//                        println("${index + 1}. ${genre.name}")
+//                    }
+//                }
+//            }
+//        }
+
+//        viewModel2.loadMovieDetails(934433)
+//        lifecycleScope.launch {
+//            viewModel2.movieDetails.collect { details ->
+//                if(details != null){
+//                    println("Title: ${details.title} overview: ${details.overview}")
+//                }
+//            }
+//        }
+
+        viewModel3.searchMovies("last")
         lifecycleScope.launch {
-            viewModel.trendingMovies.collect { movies ->
+            viewModel3.searchMovies.collect { movies ->
                 if (movies.isNotEmpty()) {
-                    println("Found ${movies.size} trending movies:")
+                    println("Found ${movies.size} searching movies:")
                     movies.forEachIndexed { index, movie ->
                         println("${index + 1}. ${movie.title} - Rating: ${movie.rating}")
                     }
@@ -39,12 +75,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        lifecycleScope.launch {
-            viewModel.error.collect { error ->
-                error?.let {
-                    println("Error: $it")
+            lifecycleScope.launch {
+                viewModel3.error.collect { error ->
+                    error?.let {
+                        println("Error: $it")
+                    }
                 }
             }
         }
     }
-}

@@ -4,6 +4,7 @@ import com.rakib.mda.data.remote.API.TMDbApi
 import com.rakib.mda.data.remote.dto.toDomain
 import com.rakib.mda.domain.model.Genre
 import com.rakib.mda.domain.model.Movie
+import com.rakib.mda.domain.model.MovieDetails
 import com.rakib.mda.domain.repository.MovieRepository
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -55,7 +56,7 @@ class MovieRepositoryImplement @Inject constructor(
         }
     }
 
-    override suspend fun getMovieDetails(movieId: Int): Result<Movie> {
+    override suspend fun getMovieDetails(movieId: Int): Result<MovieDetails> {
         return try {
             val response = api.getMovieDetails(movieId)
             if (response.isSuccessful) {
