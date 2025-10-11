@@ -5,4 +5,6 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="tv_icon_contentDescription">This is a tv icon. discovering movies in tv</string>
     <string name="heart_icon_contentDescription1">This is a heart icon. Showing favourite movies</string>
+    <string name="movie_poster">this movie poster</string>
+    <string name="no_movies_found">No movies found</string>
 </resources>
