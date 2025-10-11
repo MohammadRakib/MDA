@@ -3,6 +3,7 @@ package com.rakib.mda.presentation.discovery
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rakib.mda.domain.model.Genre
+import com.rakib.mda.domain.model.GenreWithMovies
 import com.rakib.mda.domain.model.Movie
 import com.rakib.mda.domain.usecase.GetGenresUseCase
 import com.rakib.mda.domain.usecase.GetTrendingMoviesUseCase
@@ -10,6 +11,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -31,9 +33,30 @@ class DiscoveryViewModel @Inject constructor(
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
 
+    private val _genreSections = MutableStateFlow<List<GenreWithMovies>>(emptyList())
+    val genreSections: StateFlow<List<GenreWithMovies>> = _genreSections.asStateFlow()
+
     init {
         loadGenre()
         loadTrendingMovies()
+
+        viewModelScope.launch {
+            combine(genres, trendingMovies) { genresList, moviesList ->
+                createGenreSections(genresList, moviesList)
+            }.collect { sections ->
+                _genreSections.value = sections
+            }
+        }
+    }
+
+    private fun createGenreSections(genres: List<Genre>, movies: List<Movie>): List<GenreWithMovies> {
+        return genres.map { genre ->
+
+            val genreMovies = movies.filter { movie ->
+                movie.genreIds.contains(genre.id)
+            }
+            GenreWithMovies(genre, genreMovies)
+        }.filter { it.movies.isNotEmpty() }
     }
 
     fun loadTrendingMovies() {

@@ -83,4 +83,8 @@ dependencies {
 
     // sdp
     implementation(libs.sdp.android)
+
+    //glide
+    implementation(libs.glide)
+    ksp(libs.compiler)
 }
