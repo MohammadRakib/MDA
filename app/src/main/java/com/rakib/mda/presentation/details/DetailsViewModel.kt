@@ -3,17 +3,24 @@ package com.rakib.mda.presentation.details
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rakib.mda.domain.model.MovieDetails
+import com.rakib.mda.domain.usecase.AddToFavoritesUseCase
 import com.rakib.mda.domain.usecase.GetMovieDetailsUseCase
+import com.rakib.mda.domain.usecase.IsMovieFavoriteUseCase
+import com.rakib.mda.domain.usecase.RemoveFromFavoritesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.rakib.mda.domain.model.Movie
 
 @HiltViewModel
 class DetailsViewModel @Inject constructor(
-    private val detailsUseCase: GetMovieDetailsUseCase
+    private val detailsUseCase: GetMovieDetailsUseCase,
+    private val addToFavoritesUseCase: AddToFavoritesUseCase,
+    private val removeFromFavoritesUseCase: RemoveFromFavoritesUseCase,
+    private val isMovieFavoriteUseCase: IsMovieFavoriteUseCase
 ) : ViewModel(){
 
     private val _movieDetails = MutableStateFlow<MovieDetails?>(null)
@@ -41,5 +48,17 @@ class DetailsViewModel @Inject constructor(
 
             _isLoading.value = false
         }
+    }
+
+    suspend fun isMovieFavorite(movieId: Int): Boolean {
+        return isMovieFavoriteUseCase(movieId)
+    }
+
+    suspend fun addToFavorites(movie: Movie) {
+        addToFavoritesUseCase(movie)
+    }
+
+    suspend fun removeFromFavorites(movieId: Int) {
+        removeFromFavoritesUseCase(movieId)
     }
 }

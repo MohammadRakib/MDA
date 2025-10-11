@@ -41,6 +41,16 @@ class DetailsActivity : AppCompatActivity() {
         movieId = intent.getIntExtra("movie_id", -1)
         if (movieId != -1) {
             viewModel.loadMovieDetails(movieId!!)
+            checkFavoriteStatus()
+        }
+    }
+
+    private fun checkFavoriteStatus() {
+        movieId?.let { id ->
+            lifecycleScope.launch {
+                isFavorite = viewModel.isMovieFavorite(id)
+                updateFavoriteButton()
+            }
         }
     }
 
@@ -169,9 +179,36 @@ class DetailsActivity : AppCompatActivity() {
     }
 
     private fun toggleFavorite() {
-        isFavorite = !isFavorite
-        updateFavoriteButton()
-
+        lifecycleScope.launch {
+            if (isFavorite) {
+                movieId?.let { id ->
+                    viewModel.removeFromFavorites(id)
+                    isFavorite = false
+                }
+            } else {
+                viewModel.movieDetails.value?.let { movieDetails ->
+                    val movie = com.rakib.mda.domain.model.Movie(
+                        id = movieDetails.id,
+                        title = movieDetails.title,
+                        originalTitle = movieDetails.originalTitle,
+                        overview = movieDetails.overview,
+                        posterUrl = movieDetails.posterUrl,
+                        backdropUrl = movieDetails.backdropUrl,
+                        rating = movieDetails.voteAverage,
+                        voteCount = movieDetails.voteCount,
+                        releaseDate = movieDetails.releaseDate,
+                        genreIds = movieDetails.genres.map { it.id },
+                        popularity = movieDetails.popularity,
+                        originalLanguage = movieDetails.originalLanguage,
+                        isAdult = movieDetails.adult,
+                        hasVideo = movieDetails.video
+                    )
+                    viewModel.addToFavorites(movie)
+                    isFavorite = true
+                }
+            }
+            updateFavoriteButton()
+        }
     }
 
     private fun updateFavoriteButton() {

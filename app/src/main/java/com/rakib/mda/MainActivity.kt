@@ -30,8 +30,6 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
-    private val viewModel: DiscoveryViewModel by viewModels()
-    private val viewModel2: DetailsViewModel by viewModels()
     private val searchViewModel: SearchViewModel by viewModels()
 
     private lateinit var binding: ActivityMainBinding
@@ -61,57 +59,6 @@ class MainActivity : AppCompatActivity() {
 
         setupSearchSuggestions()
         observeSearchResults()
-
-//        lifecycleScope.launch {
-//            viewModel.trendingMovies.collect { movies ->
-//                if (movies.isNotEmpty()) {
-//                    println("Found ${movies.size} trending movies:")
-//                    movies.forEachIndexed { index, movie ->
-//                        println("${index + 1}. ${movie.title} - Rating: ${movie.rating}")
-//                    }
-//                }
-//            }
-//        }
-
-//        lifecycleScope.launch {
-//            viewModel.genres.collect { genres ->
-//                if (genres.isNotEmpty()) {
-//                    println("Found ${genres.size} genres:")
-//                    genres.forEachIndexed { index, genre ->
-//                        println("${index + 1}. ${genre.name}")
-//                    }
-//                }
-//            }
-//        }
-
-//        viewModel2.loadMovieDetails(934433)
-//        lifecycleScope.launch {
-//            viewModel2.movieDetails.collect { details ->
-//                if(details != null){
-//                    println("Title: ${details.title} overview: ${details.overview}")
-//                }
-//            }
-//        }
-
-//        viewModel3.searchMovies("last")
-//        lifecycleScope.launch {
-//            viewModel3.searchMovies.collect { movies ->
-//                if (movies.isNotEmpty()) {
-//                    println("Found ${movies.size} searching movies:")
-//                    movies.forEachIndexed { index, movie ->
-//                        println("${index + 1}. ${movie.title} - Rating: ${movie.rating}")
-//                    }
-//                }
-//            }
-//        }
-//
-//        lifecycleScope.launch {
-//            viewModel3.error.collect { error ->
-//                error?.let {
-//                    println("Error: $it")
-//                }
-//            }
-//        }
 
         binding.discoverCard.setOnClickListener { view ->
             binding.discoverCard.setCardBackgroundColor(getColorStateList(R.color.primary))
