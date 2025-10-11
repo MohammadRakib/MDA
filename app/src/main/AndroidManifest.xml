@@ -13,6 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MDA">
         <activity
+            android:name=".presentation.details.DetailsActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

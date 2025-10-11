@@ -10,14 +10,17 @@
         android:name="com.rakib.mda.presentation.discovery.MoviesFragment"
         android:label="fragment_movies"
         tools:layout="@layout/fragment_movies" />
+
     <fragment
         android:id="@+id/favouriteFragment"
         android:name="com.rakib.mda.presentation.discovery.FavouriteFragment"
         android:label="fragment_favourite"
         tools:layout="@layout/fragment_favourite" />
+
     <fragment
         android:id="@+id/searchFragment"
         android:name="com.rakib.mda.presentation.search.SearchFragment"
         android:label="fragment_search"
         tools:layout="@layout/fragment_search" />
+
 </navigation>

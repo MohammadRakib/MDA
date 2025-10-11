@@ -1,5 +1,6 @@
 package com.rakib.mda.presentation.search
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -7,11 +8,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.rakib.mda.R
 import com.rakib.mda.databinding.FragmentMoviesBinding
 import com.rakib.mda.databinding.FragmentSearchBinding
 import com.rakib.mda.domain.model.Movie
+import com.rakib.mda.presentation.details.DetailsActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -120,7 +123,10 @@ class SearchFragment : Fragment() {
     }
 
     private fun onMovieClick(movie: Movie) {
-
+        val intent = Intent(requireContext(), DetailsActivity::class.java).apply {
+            putExtra("movie_id", movie.id)
+        }
+        startActivity(intent)
     }
 
     override fun onDestroyView() {

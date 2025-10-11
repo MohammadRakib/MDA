@@ -10,7 +10,7 @@
         android:id="@+id/rv_search_suggestions"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:maxHeight="300dp"
+        android:maxHeight="@dimen/_300sdp"
         android:clipToPadding="false"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
